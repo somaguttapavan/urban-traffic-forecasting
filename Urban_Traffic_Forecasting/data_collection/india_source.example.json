@@ -1,0 +1,26 @@
+{
+  "enabled": false,
+  "label": "India traffic (user-provided real dataset)",
+  "dataset_name": "IndiaTraffic",
+  "source_url": "PASTE THE REAL DATASET URL HERE",
+  "license": "PASTE THE REAL LICENSE HERE",
+  "notes": "Real India traffic data supplied by the user. Verified by SHA-256 before use.",
+  "local_dir": "data/external/india_raw",
+  "files": [
+    {
+      "source_file": "train.csv",
+      "local_path": "india/train.csv",
+      "format": "csv"
+    },
+    {
+      "source_file": "val.csv",
+      "local_path": "india/val.csv",
+      "format": "csv"
+    },
+    {
+      "source_file": "test.csv",
+      "local_path": "india/test.csv",
+      "format": "csv"
+    }
+  ]
+}

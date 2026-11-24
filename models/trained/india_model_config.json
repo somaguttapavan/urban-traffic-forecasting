@@ -1,0 +1,69 @@
+{
+  "model_name": "IndiaNextDayMLP",
+  "n_features": 7,
+  "hidden_dim": 24,
+  "feature_names": [
+    "lag1",
+    "lag3",
+    "lag7",
+    "roll7",
+    "roll14",
+    "std7",
+    "dow"
+  ],
+  "target_name": "next_day_mean_speed",
+  "horizon": "next recorded day (daily data; NOT +30/+60 minutes)",
+  "dow_divisor": 3.0,
+  "dow_offset": 1.0,
+  "min_history": 14,
+  "seed": 42,
+  "epochs": 200,
+  "batch_size": 256,
+  "learning_rate": 0.003,
+  "device": "cpu",
+  "trained_at_utc": "2026-11-17T15:06:09+00:00",
+  "training_samples": 4148,
+  "source_csv_sha256": "2d7636e53b641a0427eb2d675f9b7747de7f68661c5c97d9dc8ee8e0b42e3d77",
+  "split_dates": {
+    "train": [
+      "2022-01-15",
+      "2023-11-01"
+    ],
+    "validation": [
+      "2023-11-02",
+      "2024-02-03"
+    ],
+    "test": [
+      "2024-02-04",
+      "2024-08-09"
+    ]
+  },
+  "feature_means": [
+    39.67135190344743,
+    39.6639222807004,
+    39.6291388661068,
+    39.65060322678253,
+    39.637526873536046,
+    8.088167130418068,
+    -0.0007232401157184246
+  ],
+  "feature_stds": [
+    9.494831482670088,
+    9.49785775061842,
+    9.489747192659104,
+    4.298844831811832,
+    3.4847190197125233,
+    2.508181869758377,
+    0.6706522712164108
+  ],
+  "congestion_fit": {
+    "slope": -0.8740520846395311,
+    "intercept": 114.06218227619324,
+    "r": -0.378884849348504,
+    "n": 4171,
+    "note": "Estimated from the real CSV's own speed/congestion relationship on training dates only. Used to label forecast speeds with a congestion band; it is not an official classification."
+  },
+  "target_mean": 39.66488299417533,
+  "target_std": 9.491171678258782,
+  "target_standardized": true
+}

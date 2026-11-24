@@ -1,0 +1,191 @@
+{
+  "dataset": "METR-LA (Los Angeles County, CA, USA)",
+  "evaluated_at_utc": "2026-11-17T07:56:06.607205+00:00",
+  "split": "test (untouched, chronological, last 20%)",
+  "test_windows": 6832,
+  "sensors": 207,
+  "model": "LSTMTrafficForecaster",
+  "parameter_count": 4624,
+  "training": {
+    "best_epoch": 9,
+    "best_val_mse": 0.34842451468337715,
+    "epochs_completed": 10,
+    "duration_seconds": 2537.42,
+    "device": "cpu"
+  },
+  "comparison": {
+    "metrics": {
+      "persistence": {
+        "30_min": {
+          "mae": 3.819591,
+          "rmse": 7.723544,
+          "mape": 9.889093,
+          "r2": 0.654321,
+          "n": 1414224,
+          "n_mape": 1414224
+        },
+        "60_min": {
+          "mae": 4.879607,
+          "rmse": 9.863483,
+          "mape": 13.191611,
+          "r2": 0.436018,
+          "n": 1414224,
+          "n_mape": 1414224
+        },
+        "overall": {
+          "mae": 4.349599,
+          "rmse": 8.85837,
+          "mape": 11.540352,
+          "r2": 0.54519,
+          "n": 2828448,
+          "n_mape": 2828448
+        }
+      },
+      "historical_average": {
+        "30_min": {
+          "mae": 7.005251,
+          "rmse": 11.394958,
+          "mape": 22.835399,
+          "r2": 0.247571,
+          "n": 1414224,
+          "n_mape": 1414224
+        },
+        "60_min": {
+          "mae": 7.004275,
+          "rmse": 11.392775,
+          "mape": 22.827521,
+          "r2": 0.247574,
+          "n": 1414224,
+          "n_mape": 1414224
+        },
+        "overall": {
+          "mae": 7.004763,
+          "rmse": 11.393867,
+          "mape": 22.83146,
+          "r2": 0.247573,
+          "n": 2828448,
+          "n_mape": 2828448
+        }
+      },
+      "lstm": {
+        "30_min": {
+          "mae": 3.927526,
+          "rmse": 6.985574,
+          "mape": 11.359789,
+          "r2": 0.717223,
+          "n": 1414224,
+          "n_mape": 1414224
+        },
+        "60_min": {
+          "mae": 4.861488,
+          "rmse": 8.508365,
+          "mape": 14.69387,
+          "r2": 0.580341,
+          "n": 1414224,
+          "n_mape": 1414224
+        },
+        "overall": {
+          "mae": 4.394507,
+          "rmse": 7.784295,
+          "mape": 13.026829,
+          "r2": 0.648795,
+          "n": 2828448,
+          "n_mape": 2828448
+        }
+      }
+    },
+    "summary": {
+      "persistence": {
+        "30_min": {
+          "mae": 3.819591,
+          "rmse": 7.723544,
+          "mape": 9.889093,
+          "r2": 0.654321
+        },
+        "60_min": {
+          "mae": 4.879607,
+          "rmse": 9.863483,
+          "mape": 13.191611,
+          "r2": 0.436018
+        },
+        "overall": {
+          "mae": 4.349599,
+          "rmse": 8.85837,
+          "mape": 11.540352,
+          "r2": 0.54519
+        }
+      },
+      "historical_average": {
+        "30_min": {
+          "mae": 7.005251,
+          "rmse": 11.394958,
+          "mape": 22.835399,
+          "r2": 0.247571
+        },
+        "60_min": {
+          "mae": 7.004275,
+          "rmse": 11.392775,
+          "mape": 22.827521,
+          "r2": 0.247574
+        },
+        "overall": {
+          "mae": 7.004763,
+          "rmse": 11.393867,
+          "mape": 22.83146,
+          "r2": 0.247573
+        }
+      },
+      "lstm": {
+        "30_min": {
+          "mae": 3.927526,
+          "rmse": 6.985574,
+          "mape": 11.359789,
+          "r2": 0.717223
+        },
+        "60_min": {
+          "mae": 4.861488,
+          "rmse": 8.508365,
+          "mape": 14.69387,
+          "r2": 0.580341
+        },
+        "overall": {
+          "mae": 4.394507,
+          "rmse": 7.784295,
+          "mape": 13.026829,
+          "r2": 0.648795
+        }
+      }
+    },
+    "lstm_vs_persistence_improvement_pct": {
+      "30_min": {
+        "mae": -2.8258,
+        "rmse": 9.5548,
+        "mape": -14.8719
+      },
+      "60_min": {
+        "mae": 0.3713,
+        "rmse": 13.7387,
+        "mape": -11.388
+      }
+    },
+    "outperforms_persistence": {
+      "30_min": false,
+      "60_min": true
+    }
+  },
+  "charts": {
+    "actual_vs_predicted": "01_actual_vs_predicted.html",
+    "horizon_30_min": "02_forecast_30_min.html",
+    "horizon_60_min": "02_forecast_60_min.html",
+    "train_loss": "04_training_loss.html",
+    "val_loss": "05_validation_loss.html",
+    "residuals": "06_residual_distribution.html",
+    "sensor_error": "07_sensor_wise_error.html",
+    "model_comparison": "08_model_comparison.html"
+  },
+  "promotion": {
+    "production_checkpoint_written": true,
+    "source": "C:\\Users\\DEll\\OneDrive\\Desktop\\URBAN TRAFFIC FLOW & CONGESTION FORECASTING SYSTEM\\results\\training\\checkpoints\\candidate_lstm.pth",
+    "destination": "C:\\Users\\DEll\\OneDrive\\Desktop\\URBAN TRAFFIC FLOW & CONGESTION FORECASTING SYSTEM\\models\\trained\\lstm_traffic_forecaster.pth"
+  }
+}

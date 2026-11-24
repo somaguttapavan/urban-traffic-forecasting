@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+*.part
+*.log
+.DS_Store
+Thumbs.db
+data/raw/*.parquet
+data/raw/sensor_graph/
+data/processed/*.npy
+data/processed/*.parquet
+results/eda/*.html
+results/training/checkpoints/*.pth

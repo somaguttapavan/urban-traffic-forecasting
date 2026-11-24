@@ -1,0 +1,53 @@
+# Deep-navy traffic-intelligence theme.
+# Locked to dark so the dashboard always matches the reference look.
+[theme]
+base = "dark"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+metricValueFontSize = "1.9rem"
+metricValueFontWeight = 700
+baseRadius = "0.6rem"
+buttonRadius = "0.6rem"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
+
+primaryColor = "#0284C7"
+backgroundColor = "#000D1F"
+secondaryBackgroundColor = "#061533"
+textColor = "#E6F1FF"
+borderColor = "#14345C"
+linkColor = "#38BDF8"
+codeBackgroundColor = "#061533"
+codeTextColor = "#7DD3FC"
+
+redColor = "#EF4444"
+orangeColor = "#F59E0B"
+yellowColor = "#FACC15"
+greenColor = "#22C55E"
+blueColor = "#38BDF8"
+violetColor = "#A78BFA"
+grayColor = "#64748B"
+
+chartCategoricalColors = ["#38BDF8", "#22C55E", "#F59E0B", "#EF4444", "#A78BFA", "#F472B6", "#94A3B8"]
+chartSequentialColors = ["#001B3A", "#002A55", "#003B73", "#004E94", "#0B68B4", "#1887CF", "#35A9E5", "#66C6F0", "#A0DDF7", "#D8F1FC"]
+chartDivergingColors = ["#7F1D1D", "#B91C1C", "#DC2626", "#F87171", "#FCA5A5", "#BFDBFE", "#60A5FA", "#2563EB", "#1D4ED8", "#1E3A8A"]
+
+dataframeBorderColor = "#14345C"
+dataframeHeaderBackgroundColor = "#0B2140"
+dataframeHeaderTextColor = "#E6F1FF"
+
+[theme.sidebar]
+backgroundColor = "#010A17"
+secondaryBackgroundColor = "#061533"
+codeBackgroundColor = "#061533"
+textColor = "#E6F1FF"
+borderColor = "#14345C"
+primaryColor = "#0284C7"
+linkColor = "#38BDF8"
+showWidgetBorder = true
+paddingTop = "0.75rem"
+paddingBottom = "1rem"

@@ -1,0 +1,165 @@
+{
+  "dataset": "India (Bangalore) — Kaggle daily road-traffic dataset",
+  "evaluated_at_utc": "2026-11-17T15:06:47+00:00",
+  "target": "mean speed on each area's next recorded day (daily CSV, no time-of-day)",
+  "horizon": "next day — NOT a +30/+60-minute forecast",
+  "split": "chronological 70/10/20 by target date",
+  "splits": {
+    "train": [
+      "2022-01-15",
+      "2023-11-01"
+    ],
+    "validation": [
+      "2023-11-02",
+      "2024-02-03"
+    ],
+    "test": [
+      "2024-02-04",
+      "2024-08-09"
+    ]
+  },
+  "n_samples": 5939,
+  "n_train": 4148,
+  "n_validation": 596,
+  "n_test": 1195,
+  "n_areas": 8,
+  "model": "IndiaNextDayMLP",
+  "parameter_count": 817,
+  "training": {
+    "epochs": 200,
+    "best_epoch": 3,
+    "best_val_mae": 7.292806,
+    "learning_rate": 0.003,
+    "batch_size": 256,
+    "seed": 42,
+    "device": "cpu",
+    "target_standardized": true
+  },
+  "autocorrelation": {
+    "global_lag1": -0.018599297474983772,
+    "global_lag7": 0.0454308951838167,
+    "note": "Near-zero day-to-day autocorrelation is a property of this real dataset, not an implementation defect. It is why a simple historical mean is a strong competitor."
+  },
+  "congestion_fit": {
+    "slope": -0.8740520846395311,
+    "intercept": 114.06218227619324,
+    "r": -0.378884849348504,
+    "n": 4171,
+    "note": "Estimated from the real CSV's own speed/congestion relationship on training dates only. Used to label forecast speeds with a congestion band; it is not an official classification."
+  },
+  "comparison": {
+    "metrics": {
+      "IndiaNextDayMLP": {
+        "mae": 7.299894,
+        "rmse": 9.265889,
+        "mape": 20.010298,
+        "r2": 0.031229,
+        "n": 1195,
+        "n_mape": 1195
+      },
+      "persistence": {
+        "mae": 10.403779,
+        "rmse": 13.121388,
+        "mape": 28.115967,
+        "r2": -0.942702,
+        "n": 1195,
+        "n_mape": 1195
+      },
+      "seasonal_lag7": {
+        "mae": 10.186908,
+        "rmse": 12.90738,
+        "mape": 27.296114,
+        "r2": -0.879849,
+        "n": 1195,
+        "n_mape": 1195
+      },
+      "historical_mean": {
+        "mae": 7.386202,
+        "rmse": 9.416294,
+        "mape": 20.277417,
+        "r2": -0.000476,
+        "n": 1195,
+        "n_mape": 1195
+      }
+    },
+    "summary": {
+      "IndiaNextDayMLP": {
+        "mae": 7.299894,
+        "rmse": 9.265889,
+        "mape": 20.010298,
+        "r2": 0.031229
+      },
+      "persistence": {
+        "mae": 10.403779,
+        "rmse": 13.121388,
+        "mape": 28.115967,
+        "r2": -0.942702
+      },
+      "seasonal_lag7": {
+        "mae": 10.186908,
+        "rmse": 12.90738,
+        "mape": 27.296114,
+        "r2": -0.879849
+      },
+      "historical_mean": {
+        "mae": 7.386202,
+        "rmse": 9.416294,
+        "mape": 20.277417,
+        "r2": -0.000476
+      }
+    },
+    "best_baseline_by_mae": "historical_mean",
+    "model_beats_best_baseline_on_mae": true,
+    "honest_note": "The neural model is included as a real trained competitor. If it does not beat the historical mean on MAE, that result is reported verbatim rather than hidden or replaced with fabricated accuracy."
+  },
+  "per_area": {
+    "Electronic City": {
+      "n": 107,
+      "model_mae": 8.449324,
+      "baseline_mae": 9.034217
+    },
+    "Hebbal": {
+      "n": 136,
+      "model_mae": 7.170895,
+      "baseline_mae": 6.991781
+    },
+    "Indiranagar": {
+      "n": 185,
+      "model_mae": 7.131058,
+      "baseline_mae": 7.105806
+    },
+    "Jayanagar": {
+      "n": 156,
+      "model_mae": 8.015239,
+      "baseline_mae": 8.034249
+    },
+    "Koramangala": {
+      "n": 166,
+      "model_mae": 6.541686,
+      "baseline_mae": 6.809776
+    },
+    "M.G. Road": {
+      "n": 182,
+      "model_mae": 6.426554,
+      "baseline_mae": 6.422441
+    },
+    "Whitefield": {
+      "n": 141,
+      "model_mae": 7.054189,
+      "baseline_mae": 6.994969
+    },
+    "Yeshwanthpur": {
+      "n": 122,
+      "model_mae": 8.395395,
+      "baseline_mae": 8.651255
+    }
+  },
+  "artifacts": [
+    "models/trained/india_forecaster.pth",
+    "models/trained/india_model_config.json",
+    "results/india_evaluation/metrics.json",
+    "results/india_evaluation/model_comparison.csv",
+    "results/india_evaluation/test_predictions.csv",
+    "results/india_evaluation/training_history.json"
+  ]
+}

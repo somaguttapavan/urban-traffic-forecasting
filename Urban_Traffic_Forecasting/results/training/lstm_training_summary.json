@@ -1,0 +1,93 @@
+{
+  "model_name": "LSTMTrafficForecaster",
+  "config": {
+    "model_name": "LSTMTrafficForecaster",
+    "n_sensors": 207,
+    "n_features": 7,
+    "history_steps": 12,
+    "embedding_dim": 8,
+    "hidden_dim": 16,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "horizon_channels": 2,
+    "feature_names": [
+      "speed",
+      "tod_sin",
+      "tod_cos",
+      "day_of_week",
+      "is_weekend",
+      "speed_trend",
+      "rolling_mean_3"
+    ],
+    "target_names": [
+      "speed_30min",
+      "speed_60min"
+    ],
+    "horizons_minutes": [
+      30,
+      60
+    ],
+    "normalization": "StandardScaler fitted on training-period speed cells",
+    "scaler_file": "data/processed/speed_scaler.pkl",
+    "seed": 42,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "loss": "MSELoss",
+    "scheduler": "ReduceLROnPlateau(factor=0.5, patience=2)",
+    "grad_clip": 5.0,
+    "sensor_subsample_per_training_batch": 48,
+    "training_note": "Per-batch sensor subsampling is valid because the LSTM temporal weights are shared across sensors; validation and inference always use all 207 sensors.",
+    "training_dataset": "METR-LA reconstructed timeline, chronological 70% split",
+    "trained_at_utc": "2026-11-17T07:52:54.889645+00:00",
+    "duration_seconds": 2537.42
+  },
+  "device": "cpu",
+  "train_windows": 23967,
+  "val_windows": 3404,
+  "parameter_count": 4624,
+  "duration_seconds": 2537.42,
+  "best_epoch": 9,
+  "best_val_loss": 0.34842451468337715,
+  "epochs_completed": 10,
+  "stopped_early": false,
+  "history": {
+    "train_loss": [
+      0.8630771233505573,
+      0.48537573526851346,
+      0.4403530968893364,
+      0.4282611158815598,
+      0.41971830062799165,
+      0.40577991577672406,
+      0.41066706518175483,
+      0.4068036914075695,
+      0.4019915955112043,
+      0.39695339095295556
+    ],
+    "val_loss": [
+      0.5477204666802382,
+      0.38285830814815996,
+      0.37570609404463606,
+      0.3655443785561098,
+      0.358648632163867,
+      0.3568293589805324,
+      0.3541761037710831,
+      0.3496150252366598,
+      0.34842451468337715,
+      0.34958704581131805
+    ],
+    "learning_rate": [
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "generated_at_utc": "2026-11-17T06:51:25.789469+00:00",
+  "dataset": "METR-LA (Los Angeles County, CA, USA)",
+  "sensors": 207,
+  "observations": 7094304,
+  "date_range": [
+    "2012-03-01 00:00:00",
+    "2012-06-27 23:55:00"
+  ],
+  "sampling_interval_minutes": 5,
+  "mean_speed_mph": 58.46,
+  "min_speed_mph": 0.3333333432674408,
+  "max_speed_mph": 70.0,
+  "outage_cells": 575302,
+  "outage_percentage": 8.1094,
+  "weekday_mean_speed_mph": 57.525,
+  "weekend_mean_speed_mph": 61.715,
+  "peak_speed_hour": 22,
+  "lowest_speed_hour": 17,
+  "slowest_sensors": [
+    "771667",
+    "771673",
+    "773023",
+    "716955",
+    "716339",
+    "772167",
+    "764853",
+    "773012",
+    "717458",
+    "717453"
+  ],
+  "mean_pairwise_sensor_correlation": 0.2089,
+  "congestion_thresholds_are_illustrative": true,
+  "charts": {
+    "traffic_speed_timeseries": "01_traffic_speed_timeseries.html",
+    "sensor_comparison": "02_sensor_level_comparison.html",
+    "hourly_pattern": "03_hourly_average_speed.html",
+    "daily_pattern": "04_daily_average_speed.html",
+    "missing_heatmap": "05_missing_value_heatmap.html",
+    "speed_distribution": "06_speed_distribution.html",
+    "sensor_correlation": "07_sensor_correlation.html",
+    "congestion_trend": "08_congestion_trend.html"
+  }
+}

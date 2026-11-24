@@ -1,0 +1,14 @@
+{
+  "imported_at_utc": "2026-11-17T11:37:20.176185+00:00",
+  "source_file": "data\\processed\\processed_observations.parquet",
+  "sampling_stride": 6,
+  "effective_resolution_minutes": 30,
+  "sensor_metadata_rows": 207,
+  "sensors_inserted": 0,
+  "observations_inserted": 882384,
+  "observations_skipped_duplicates": 300000,
+  "database_sensor_count": 207,
+  "database_observation_count": 1182384,
+  "elapsed_seconds": 245.54,
+  "note": "Outage cells are imported as NULL observed_speed, never as 0 mph."
+}
